@@ -13,7 +13,22 @@ const copy = {
     letterLabel: "Vaša osobna poruka", optional: "samo za ovu čaroliju",
     namePlaceholder: "npr. Lana", letterPlaceholder: "Napišite nekoliko toplih riječi...",
     sampleButton: "Učitaj izmišljeni primjer", createButton: "Pripremi čarobno pismo",
-    privacy: "Unos se ne šalje poslužitelju. Poveznica koju izradite sadrži pismo i svatko tko je ima može ga pročitati.",
+    privacy: "Podaci ostaju u ovom pregledniku i ne šalju se ni pohranjuju na poslužitelju. Nezaštićeno pismo može pročitati svatko tko ima poveznicu ili QR kod.",
+    protectToggle: "Zaštiti pismo lozinkom (neobavezno)",
+    protectHelp: "Pismo se šifrira AES-GCM-om, uz ključ izveden iz lozinke pomoću PBKDF2. Lozinka nije u poveznici ni QR kodu.",
+    passwordLabel: "Lozinka za ovo pismo",
+    confirmPasswordLabel: "Ponovite lozinku",
+    passwordHint: "Upotrijebite najmanje 8 znakova. Zaboravljena lozinka ne može se oporaviti.",
+    passwordTooShort: "Lozinka mora imati najmanje 8 znakova.",
+    passwordMismatch: "Lozinke se ne podudaraju.",
+    protectedShareWarning: "Pismo je šifrirano, a lozinka nije u poveznici ni QR kodu. Za čitanje su potrebni i poveznica i lozinka. Ako zaboravite lozinku, pismo se ne može oporaviti.",
+    unlockEyebrow: "Povjerljiva dostava sa Sjevernog pola",
+    unlockHeading: "Ovo je pismo zaštićeno",
+    unlockPrompt: "Unesite lozinku koju vam je poslala osoba koja je pripremila pismo.",
+    unlockPasswordLabel: "Lozinka pisma",
+    unlockButton: "Otvori čarobnu poštu",
+    wrongPassword: "Lozinka nije točna ili je poveznica oštećena. Pokušajte ponovno.",
+    cryptoUnavailable: "Ovaj preglednik ne podržava sigurno otvaranje zaštićenih pisama. Otvorite poveznicu u ažuriranom pregledniku.",
     shareEyebrow: "Slanje sjevernom poštom", shareHeading: "Podijelite čarobno pismo",
     shareWarningTitle: "Važno za privatnost",
     shareWarning: "Pismo je spremljeno u fragmentu URL-a, koji preglednik ne šalje poslužitelju. Ipak, svatko tko ima poveznicu može ga pročitati: sadržaj nije šifriran i poveznicu nije moguće opozvati. Podijelite je samo s osobama kojima vjerujete.",
@@ -55,7 +70,22 @@ const copy = {
     letterLabel: "Deine persönliche Nachricht", optional: "nur für diesen Zauber",
     namePlaceholder: "z. B. Lina", letterPlaceholder: "Schreibe ein paar liebe Worte...",
     sampleButton: "Beispiel laden", createButton: "Zauberbrief vorbereiten",
-    privacy: "Deine Eingabe wird nicht an einen Server gesendet. Der erstellte Link enthält den Brief und jede Person mit dem Link kann ihn lesen.",
+    privacy: "Deine Daten bleiben in diesem Browser und werden weder an einen Server gesendet noch dort gespeichert. Einen ungeschützten Brief kann jede Person mit Link oder QR-Code lesen.",
+    protectToggle: "Brief mit einem Passwort schützen (optional)",
+    protectHelp: "Der Brief wird mit AES-GCM verschlüsselt; der Schlüssel wird per PBKDF2 aus dem Passwort abgeleitet. Das Passwort steht nicht im Link oder QR-Code.",
+    passwordLabel: "Passwort für diesen Brief",
+    confirmPasswordLabel: "Passwort wiederholen",
+    passwordHint: "Verwende mindestens 8 Zeichen. Ein vergessenes Passwort kann nicht wiederhergestellt werden.",
+    passwordTooShort: "Das Passwort muss mindestens 8 Zeichen lang sein.",
+    passwordMismatch: "Die Passwörter stimmen nicht überein.",
+    protectedShareWarning: "Der Brief ist verschlüsselt; das Passwort steht weder im Link noch im QR-Code. Zum Lesen werden Link und Passwort benötigt. Ein vergessenes Passwort kann nicht wiederhergestellt werden.",
+    unlockEyebrow: "Vertrauliche Sendung vom Nordpol",
+    unlockHeading: "Dieser Brief ist geschützt",
+    unlockPrompt: "Gib das Passwort ein, das dir die Person geschickt hat, die den Brief vorbereitet hat.",
+    unlockPasswordLabel: "Briefpasswort",
+    unlockButton: "Zauberpost öffnen",
+    wrongPassword: "Das Passwort ist falsch oder der Link beschädigt. Bitte versuche es erneut.",
+    cryptoUnavailable: "Dieser Browser unterstützt das sichere Öffnen geschützter Briefe nicht. Öffne den Link in einem aktuellen Browser.",
     shareEyebrow: "Eine Sendung mit der Nordpolpost", shareHeading: "Zauberbrief teilen",
     shareWarningTitle: "Wichtig für deine Privatsphäre",
     shareWarning: "Der Brief liegt im URL-Fragment, das der Browser nicht an den Server sendet. Trotzdem kann jede Person mit diesem Link den Brief lesen: Der Inhalt ist nicht verschlüsselt und der Link kann nicht zurückgerufen werden. Teile ihn nur mit vertrauten Personen.",
@@ -97,7 +127,22 @@ const copy = {
     letterLabel: "Your personal message", optional: "just for this little magic",
     namePlaceholder: "e.g. Lily", letterPlaceholder: "Write a few warm words...",
     sampleButton: "Load a fictional example", createButton: "Prepare a magic letter",
-    privacy: "Your entry is not sent to a server. The link you create contains the letter, and anyone with the link can read it.",
+    privacy: "Your data stays in this browser and is not sent to or stored on a server. Anyone with an unprotected link or QR code can read the letter.",
+    protectToggle: "Protect this letter with a password (optional)",
+    protectHelp: "The letter is encrypted with AES-GCM and a key derived from the password using PBKDF2. The password is not in the link or QR code.",
+    passwordLabel: "Password for this letter",
+    confirmPasswordLabel: "Confirm password",
+    passwordHint: "Use at least 8 characters. A forgotten password cannot be recovered.",
+    passwordTooShort: "The password must be at least 8 characters.",
+    passwordMismatch: "The passwords do not match.",
+    protectedShareWarning: "The letter is encrypted, and the password is not in the link or QR code. Both the link and password are needed to read it. A forgotten password cannot be recovered.",
+    unlockEyebrow: "Confidential delivery from the North Pole",
+    unlockHeading: "This letter is protected",
+    unlockPrompt: "Enter the password sent to you by the person who prepared the letter.",
+    unlockPasswordLabel: "Letter password",
+    unlockButton: "Open the magic mail",
+    wrongPassword: "The password is incorrect or the link is damaged. Please try again.",
+    cryptoUnavailable: "This browser cannot securely open protected letters. Open the link in an up-to-date browser.",
     shareEyebrow: "A special North Pole delivery", shareHeading: "Share the magic letter",
     shareWarningTitle: "Important privacy note",
     shareWarning: "The letter is stored in the URL fragment, which the browser does not send to the server. Still, anyone with this link can read it: the contents are not encrypted and the link cannot be revoked. Share it only with people you trust.",
@@ -131,8 +176,17 @@ const form = document.querySelector("#letterForm");
 const nameInput = document.querySelector("#childName");
 const languageInput = document.querySelector("#language");
 const letterInput = document.querySelector("#letterText");
+const protectLetterInput = document.querySelector("#protectLetter");
+const passwordFields = document.querySelector("#passwordFields");
+const passwordInput = document.querySelector("#sharePassword");
+const confirmPasswordInput = document.querySelector("#confirmPassword");
 const parentView = document.querySelector("#parentView");
 const childView = document.querySelector("#childView");
+const passwordGate = document.querySelector("#passwordGate");
+const unlockForm = document.querySelector("#unlockForm");
+const unlockPasswordInput = document.querySelector("#unlockPassword");
+const unlockButton = document.querySelector("#unlockButton");
+const unlockError = document.querySelector("#unlockError");
 const envelopeButton = document.querySelector("#envelopeButton");
 const closeLetterButton = document.querySelector("#closeLetterButton");
 const letterOverlay = document.querySelector("#letterOverlay");
@@ -149,6 +203,7 @@ let letter = { name: "", message: "", language: "hr" };
 let overlayHideTimer;
 let shareQrDataUrl = "";
 let sharedRoute = false;
+let pendingProtectedToken = null;
 
 function setCopy(language) {
   activeLanguage = language;
@@ -173,6 +228,7 @@ function setCopy(language) {
   document.title = strings.title;
   document.querySelector('meta[name="description"]').content = strings.description;
   document.querySelector("#childHeadline").innerHTML = strings.childTitle.replace("{name}", escapeHTML(letter.name || "Lana"));
+  updatePasswordValidation();
   updatePreview();
 }
 
@@ -194,6 +250,19 @@ function base64UrlToBytes(value) {
   const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
   const binary = atob(padded);
   return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+}
+
+function updatePasswordValidation() {
+  const strings = copy[activeLanguage];
+  const enabled = protectLetterInput.checked;
+  const password = passwordInput.value;
+  const confirmation = confirmPasswordInput.value;
+  passwordInput.setCustomValidity(enabled && password.length > 0 && password.length < 8 ? strings.passwordTooShort : "");
+  confirmPasswordInput.setCustomValidity(
+    enabled && password.length > 0 && confirmation.length > 0 && password !== confirmation
+      ? strings.passwordMismatch
+      : ""
+  );
 }
 
 async function decodeGzip(bytes) {
@@ -225,47 +294,63 @@ function makeUniqueId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 14)}`;
 }
 
-async function createShareUrl() {
-  const payload = {
-    v: 1,
-    id: makeUniqueId(),
-    name: letter.name,
-    message: letter.message,
-    language: letter.language
-  };
-  const rawData = new TextEncoder().encode(JSON.stringify(payload));
-  let prefix = "j";
-  let encodedData = rawData;
+const PBKDF2_ITERATIONS = 600000;
 
-  if (typeof CompressionStream === "function") {
-    const stream = new Blob([rawData]).stream().pipeThrough(new CompressionStream("gzip"));
-    encodedData = new Uint8Array(await new Response(stream).arrayBuffer());
-    prefix = "z";
+function requireWebCrypto() {
+  if (
+    !window.isSecureContext ||
+    !window.crypto ||
+    !window.crypto.subtle ||
+    typeof window.crypto.getRandomValues !== "function"
+  ) {
+    throw new Error("crypto-unavailable");
   }
-
-  const url = new URL(window.location.href);
-  url.hash = `letter=${prefix}${bytesToBase64Url(encodedData)}`;
-  return url.href;
 }
 
-async function decodeSharedLetter(token) {
-  if (!token || token.length > 12000) throw new Error("Invalid shared letter length");
-  const encoding = token[0];
-  const bytes = base64UrlToBytes(token.slice(1));
-  let json;
+async function deriveLetterKey(password, salt, usages) {
+  const keyMaterial = await window.crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveKey"]
+  );
+  return window.crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations: PBKDF2_ITERATIONS, hash: "SHA-256" },
+    keyMaterial,
+    { name: "AES-GCM", length: 256 },
+    false,
+    usages
+  );
+}
 
+async function encodeLetterPayload(payload) {
+  const rawData = new TextEncoder().encode(JSON.stringify(payload));
+  if (typeof CompressionStream === "function") {
+    const stream = new Blob([rawData]).stream().pipeThrough(new CompressionStream("gzip"));
+    return {
+      encoding: "z",
+      bytes: new Uint8Array(await new Response(stream).arrayBuffer())
+    };
+  }
+  return { encoding: "j", bytes: rawData };
+}
+
+async function decodeLetterPayload(bytes, encoding) {
   if (encoding === "z") {
     if (typeof DecompressionStream !== "function") throw new Error("This browser cannot open compressed letters");
-    json = await decodeGzip(bytes);
-  } else if (encoding === "j") {
-    json = new TextDecoder().decode(bytes);
-  } else {
-    throw new Error("Unknown shared letter format");
+    return decodeGzip(bytes);
   }
+  if (encoding === "j") return new TextDecoder().decode(bytes);
+  throw new Error("Unknown shared letter format");
+}
 
-  const payload = JSON.parse(json);
-  const languageIsSupported = Object.prototype.hasOwnProperty.call(copy, payload.language);
+function validateSharedPayload(payload) {
+  const languageIsSupported = payload && Object.prototype.hasOwnProperty.call(copy, payload.language);
   if (
+    !payload ||
+    typeof payload !== "object" ||
+    Array.isArray(payload) ||
     payload.v !== 1 ||
     typeof payload.id !== "string" ||
     payload.id.length > 64 ||
@@ -279,12 +364,98 @@ async function decodeSharedLetter(token) {
   ) {
     throw new Error("Shared letter data is invalid");
   }
-
   return {
     name: payload.name.trim(),
     message: payload.message.trim(),
     language: payload.language
   };
+}
+
+function parseProtectedToken(token) {
+  if (!token || token.length > 12000) throw new Error("Invalid shared letter length");
+  const parts = token.split(".");
+  if (
+    parts.length !== 6 ||
+    parts[0] !== "p1" ||
+    !Object.prototype.hasOwnProperty.call(copy, parts[1]) ||
+    (parts[2] !== "z" && parts[2] !== "j")
+  ) {
+    throw new Error("Invalid protected letter format");
+  }
+  const salt = base64UrlToBytes(parts[3]);
+  const iv = base64UrlToBytes(parts[4]);
+  const ciphertext = base64UrlToBytes(parts[5]);
+  if (salt.length !== 16 || iv.length !== 12 || ciphertext.length < 16) {
+    throw new Error("Invalid protected letter data");
+  }
+  return {
+    token,
+    language: parts[1],
+    encoding: parts[2],
+    salt,
+    iv,
+    ciphertext
+  };
+}
+
+async function createShareUrl(password) {
+  const payload = {
+    v: 1,
+    id: makeUniqueId(),
+    name: letter.name,
+    message: letter.message,
+    language: letter.language
+  };
+  const { encoding, bytes } = await encodeLetterPayload(payload);
+
+  const url = new URL(window.location.href);
+  if (password) {
+    requireWebCrypto();
+    const salt = window.crypto.getRandomValues(new Uint8Array(16));
+    const iv = window.crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveLetterKey(password, salt, ["encrypt"]);
+    const additionalData = new TextEncoder().encode(`p1|${letter.language}|${encoding}`);
+    const ciphertext = new Uint8Array(await window.crypto.subtle.encrypt(
+      { name: "AES-GCM", iv, additionalData },
+      key,
+      bytes
+    ));
+    url.hash = `letter=p1.${letter.language}.${encoding}.${bytesToBase64Url(salt)}.${bytesToBase64Url(iv)}.${bytesToBase64Url(ciphertext)}`;
+  } else {
+    url.hash = `letter=${encoding}${bytesToBase64Url(bytes)}`;
+  }
+  return url.href;
+}
+
+async function decodeSharedLetter(token) {
+  if (!token || token.length > 12000) throw new Error("Invalid shared letter length");
+  const encoding = token[0];
+  const bytes = base64UrlToBytes(token.slice(1));
+  return validateSharedPayload(JSON.parse(await decodeLetterPayload(bytes, encoding)));
+}
+
+async function decodeProtectedLetter(protectedToken, password) {
+  requireWebCrypto();
+  const key = await deriveLetterKey(password, protectedToken.salt, ["decrypt"]);
+  const additionalData = new TextEncoder().encode(`p1|${protectedToken.language}|${protectedToken.encoding}`);
+  let plaintext;
+  try {
+    plaintext = new Uint8Array(await window.crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: protectedToken.iv, additionalData },
+      key,
+      protectedToken.ciphertext
+    ));
+  } catch (error) {
+    throw new Error("wrong-password");
+  }
+
+  try {
+    const payload = validateSharedPayload(JSON.parse(await decodeLetterPayload(plaintext, protectedToken.encoding)));
+    if (payload.language !== protectedToken.language) throw new Error("Protected letter language does not match");
+    return payload;
+  } catch (error) {
+    throw new Error("wrong-password");
+  }
 }
 
 function renderQrCode(url) {
@@ -329,6 +500,8 @@ function invalidateSharePanel() {
 
 function prepareSharedRoute() {
   sharedRoute = true;
+  letter = { name: "", message: "", language: "hr" };
+  pendingProtectedToken = null;
   document.body.classList.add("shared-letter");
   parentView.hidden = true;
   childView.hidden = false;
@@ -338,11 +511,24 @@ function prepareSharedRoute() {
   letterOverlay.hidden = true;
   clearLetterContents();
   document.querySelector("#shareError").hidden = true;
+  passwordGate.hidden = true;
+  unlockPasswordInput.value = "";
+  unlockError.hidden = true;
   document.querySelector("#backButton").hidden = true;
   document.querySelector("#childIntro").hidden = true;
   envelopeButton.hidden = true;
   document.querySelector("#envelopeHint").hidden = true;
   document.querySelector(".child-footer").hidden = true;
+}
+
+function showPasswordGate(protectedToken) {
+  pendingProtectedToken = protectedToken;
+  setCopy(protectedToken.language);
+  passwordGate.hidden = false;
+  unlockPasswordInput.value = "";
+  unlockError.hidden = true;
+  unlockButton.disabled = false;
+  unlockPasswordInput.focus();
 }
 
 async function loadSharedLetter() {
@@ -352,6 +538,13 @@ async function loadSharedLetter() {
   prepareSharedRoute();
 
   try {
+    if (token.startsWith("p1.")) {
+      const protectedToken = parseProtectedToken(token);
+      requireWebCrypto();
+      if (window.location.hash !== `${marker}${token}`) return;
+      showPasswordGate(protectedToken);
+      return;
+    }
     const sharedLetter = await decodeSharedLetter(token);
     if (window.location.hash !== `${marker}${token}`) return;
     letter = sharedLetter;
@@ -361,7 +554,8 @@ async function loadSharedLetter() {
   } catch (error) {
     if (window.location.hash !== `${marker}${token}`) return;
     console.error("Could not decode the shared letter link.", error);
-    document.querySelector("#shareError").textContent = copy[activeLanguage].invalidShare;
+    document.querySelector("#shareError").textContent =
+      error.message === "crypto-unavailable" ? copy[activeLanguage].cryptoUnavailable : copy[activeLanguage].invalidShare;
     document.querySelector("#shareError").hidden = false;
   }
 }
@@ -371,11 +565,42 @@ function handleLocationHashChange() {
     loadSharedLetter();
   } else if (sharedRoute) {
     sharedRoute = false;
+    pendingProtectedToken = null;
+    unlockPasswordInput.value = "";
     document.body.classList.remove("shared-letter");
+    passwordGate.hidden = true;
     childView.hidden = true;
     parentView.hidden = false;
   }
 }
+
+unlockForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!unlockForm.reportValidity() || !pendingProtectedToken) return;
+  const protectedToken = pendingProtectedToken;
+  const expectedHash = `#letter=${protectedToken.token}`;
+  unlockButton.disabled = true;
+  unlockError.hidden = true;
+
+  try {
+    const unlockedLetter = await decodeProtectedLetter(protectedToken, unlockPasswordInput.value);
+    if (window.location.hash !== expectedHash || pendingProtectedToken !== protectedToken) return;
+    letter = unlockedLetter;
+    languageInput.value = letter.language;
+    setCopy(letter.language);
+    showChildView();
+  } catch (error) {
+    if (window.location.hash !== expectedHash || pendingProtectedToken !== protectedToken) return;
+    console.error("Could not unlock the protected letter.", error);
+    unlockError.textContent =
+      error.message === "crypto-unavailable" ? copy[activeLanguage].cryptoUnavailable : copy[activeLanguage].wrongPassword;
+    unlockError.hidden = false;
+    unlockPasswordInput.value = "";
+    unlockPasswordInput.focus();
+  } finally {
+    unlockButton.disabled = false;
+  }
+});
 
 async function copyShareLink() {
   let copied = false;
@@ -424,6 +649,9 @@ function showChildView() {
   const strings = copy[letter.language];
   document.querySelector("#childHeadline").innerHTML = strings.childTitle.replace("{name}", escapeHTML(letter.name));
   clearLetterContents();
+  passwordGate.hidden = true;
+  unlockPasswordInput.value = "";
+  unlockError.hidden = true;
   document.querySelector("#envelopeHintText").textContent = strings.closed;
   document.querySelector("#shareError").hidden = true;
   document.querySelector("#childIntro").hidden = false;
@@ -543,6 +771,24 @@ languageInput.addEventListener("change", () => {
   invalidateSharePanel();
   setCopy(languageInput.value);
 });
+protectLetterInput.addEventListener("change", () => {
+  const enabled = protectLetterInput.checked;
+  passwordFields.hidden = !enabled;
+  passwordInput.required = enabled;
+  confirmPasswordInput.required = enabled;
+  if (!enabled) {
+    passwordInput.value = "";
+    confirmPasswordInput.value = "";
+  }
+  updatePasswordValidation();
+  invalidateSharePanel();
+});
+[passwordInput, confirmPasswordInput].forEach((input) => {
+  input.addEventListener("input", () => {
+    updatePasswordValidation();
+    invalidateSharePanel();
+  });
+});
 
 document.querySelector("#sampleButton").addEventListener("click", () => {
   invalidateSharePanel();
@@ -553,6 +799,7 @@ document.querySelector("#sampleButton").addEventListener("click", () => {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  updatePasswordValidation();
   if (!form.reportValidity()) return;
   letter = {
     name: nameInput.value.trim(),
@@ -560,6 +807,8 @@ form.addEventListener("submit", async (event) => {
     language: languageInput.value
   };
   if (!letter.name || !letter.message) return;
+  const password = protectLetterInput.checked ? passwordInput.value : "";
+  const strings = copy[letter.language];
   sharePanel.hidden = false;
   shareStatus.textContent = "";
   shareLinkField.value = "";
@@ -568,25 +817,37 @@ form.addEventListener("submit", async (event) => {
   shareQrImage.hidden = true;
   shareQrImage.removeAttribute("src");
   qrPlaceholder.hidden = false;
-  qrPlaceholder.textContent = copy[letter.language].qrPlaceholder;
+  qrPlaceholder.textContent = strings.qrPlaceholder;
+  document.querySelector("#shareWarningText").textContent =
+    password ? strings.protectedShareWarning : strings.shareWarning;
+  const createLetterButton = document.querySelector("#createLetterButton");
+  createLetterButton.disabled = true;
 
   try {
-    shareLinkField.value = await createShareUrl();
+    shareLinkField.value = await createShareUrl(password);
+    if (password) {
+      passwordInput.value = "";
+      confirmPasswordInput.value = "";
+      updatePasswordValidation();
+    }
     try {
       shareQrDataUrl = renderQrCode(shareLinkField.value);
       shareQrImage.src = shareQrDataUrl;
-      shareQrImage.alt = copy[letter.language].qrAlt;
+      shareQrImage.alt = strings.qrAlt;
       shareQrImage.hidden = false;
       qrPlaceholder.hidden = true;
       downloadQrButton.disabled = false;
     } catch (error) {
       console.error("Could not generate the local QR code.", error);
-      qrPlaceholder.textContent = copy[letter.language].qrGenerationError;
-      shareStatus.textContent = copy[letter.language].qrGenerationError;
+      qrPlaceholder.textContent = strings.qrGenerationError;
+      shareStatus.textContent = strings.qrGenerationError;
     }
   } catch (error) {
     console.error("Could not create the share link.", error);
-    shareStatus.textContent = copy[letter.language].shareGenerationError;
+    shareStatus.textContent =
+      error.message === "crypto-unavailable" ? strings.cryptoUnavailable : strings.shareGenerationError;
+  } finally {
+    createLetterButton.disabled = false;
   }
   sharePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });

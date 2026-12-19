@@ -58,11 +58,27 @@
                 <span class="optional" data-copy="optional">samo za ovu čaroliju</span>
               </div>
               <textarea id="letterText" name="letterText" maxlength="1200" required placeholder="Napišite nekoliko toplih riječi..."></textarea>
+              <div class="password-option">
+                <label class="protect-toggle" for="protectLetter">
+                  <input id="protectLetter" name="protectLetter" type="checkbox">
+                  <span>
+                    <strong data-copy="protectToggle">Zaštiti pismo lozinkom (neobavezno)</strong>
+                    <small data-copy="protectHelp">Šifriranje AES-GCM. Lozinka se ne stavlja u poveznicu ni QR kod.</small>
+                  </span>
+                </label>
+                <div id="passwordFields" class="password-fields" hidden>
+                  <label for="sharePassword" data-copy="passwordLabel">Lozinka za ovo pismo</label>
+                  <input id="sharePassword" name="sharePassword" type="password" minlength="8" maxlength="128" autocomplete="new-password">
+                  <p class="password-hint" data-copy="passwordHint">Upotrijebite najmanje 8 znakova.</p>
+                  <label for="confirmPassword" data-copy="confirmPasswordLabel">Ponovite lozinku</label>
+                  <input id="confirmPassword" name="confirmPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password">
+                </div>
+              </div>
               <div class="form-bottom">
                 <button class="text-button" id="sampleButton" type="button" data-copy="sampleButton">Učitaj izmišljeni primjer</button>
                 <span id="charCount" class="char-count">0 / 1200</span>
               </div>
-              <button class="primary-button" type="submit">
+              <button class="primary-button" id="createLetterButton" type="submit">
                 <span data-copy="createButton">Pripremi čarobno pismo</span>
                 <span class="button-arrow" aria-hidden="true">↗</span>
               </button>
@@ -102,7 +118,7 @@
             </div>
             <div class="share-warning" role="note">
               <strong data-copy="shareWarningTitle">Važno za privatnost</strong>
-              <p data-copy="shareWarning">Svatko tko ima ovu poveznicu može pročitati cijelo pismo. Sadržaj je u poveznici, nije šifriran i ne može se opozvati. Podijelite je samo s osobama kojima vjerujete.</p>
+              <p id="shareWarningText" data-copy="shareWarning">Svatko tko ima ovu poveznicu može pročitati cijelo pismo. Sadržaj je u poveznici, nije šifriran i ne može se opozvati. Podijelite je samo s osobama kojima vjerujete.</p>
             </div>
             <div class="share-grid">
               <div class="qr-card">
@@ -169,6 +185,17 @@
           </button>
           <p class="envelope-hint" id="envelopeHint"><span aria-hidden="true">✧</span> <span id="envelopeHintText" data-copy="tapSeal">Dodirni pečat za otvaranje</span> <span aria-hidden="true">✧</span></p>
           <p id="shareError" class="share-error" role="alert" hidden></p>
+          <section id="passwordGate" class="password-gate" aria-labelledby="unlockHeading" hidden>
+            <p class="eyebrow" data-copy="unlockEyebrow">Povjerljiva dostava sa Sjevernog pola</p>
+            <h1 id="unlockHeading" data-copy="unlockHeading">Ovo je pismo zaštićeno</h1>
+            <p class="unlock-prompt" data-copy="unlockPrompt">Unesite lozinku koju vam je poslala osoba koja je pripremila pismo.</p>
+            <form id="unlockForm" class="unlock-form">
+              <label for="unlockPassword" data-copy="unlockPasswordLabel">Lozinka pisma</label>
+              <input id="unlockPassword" name="unlockPassword" type="password" maxlength="128" autocomplete="current-password" required>
+              <button class="primary-button" id="unlockButton" type="submit" data-copy="unlockButton">Otvori čarobnu poštu</button>
+              <p id="unlockError" class="unlock-error" role="alert" hidden></p>
+            </form>
+          </section>
           <section id="letterOverlay" class="letter-overlay" role="dialog" aria-modal="true" aria-labelledby="letterDialogHeading" hidden>
             <div class="parchment">
               <div class="parchment-ornament" aria-hidden="true">✦ <span>❧</span> ✦</div>

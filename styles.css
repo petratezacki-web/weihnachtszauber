@@ -89,9 +89,19 @@ textarea { display: block; min-height: 118px; padding: 12px 13px; resize: vertic
 .char-count { color: #839087; font-size: 9px; }
 .primary-button { display: flex; width: 100%; height: 47px; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; color: #fff8e9; border: 1px solid #88434b; border-radius: 3px; background: linear-gradient(110deg, #78313b, #63303a); font-size: 11px; font-weight: 600; letter-spacing: .04em; transition: background .2s, transform .2s, box-shadow .2s; }
 .primary-button:hover { transform: translateY(-1px); background: linear-gradient(110deg, #8b3c47, #71343e); box-shadow: 0 7px 20px rgba(0,0,0,.2); }
+.primary-button:disabled { cursor: wait; opacity: .7; }
 .button-arrow { color: #e9cd8f; font-size: 16px; }
 .privacy-note { display: flex; align-items: flex-start; gap: 7px; margin: 15px 0 0; color: #9da99c; font-size: 9px; line-height: 1.6; }
 .privacy-note span:first-child { color: var(--gold); }
+.password-option { margin: 15px 0 11px; }
+.protect-toggle { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; }
+.protect-toggle input[type="checkbox"] { width: 16px; height: 16px; flex: 0 0 16px; margin: 1px 0 0; padding: 0; accent-color: var(--gold); }
+.protect-toggle strong { display: block; color: #e7e5d7; font-size: 11px; }
+.protect-toggle small { display: block; margin-top: 5px; color: #9da99c; font-size: 9px; font-weight: 400; line-height: 1.6; }
+.password-fields { margin: 14px 0 0 26px; }
+.password-fields label:not(:first-child) { margin-top: 12px; }
+.password-fields input { margin-bottom: 0; }
+.password-hint { margin: 5px 0 12px; color: #9da99c; font-size: 9px; line-height: 1.5; }
 
 .preview-card { position: relative; display: flex; min-height: 100%; flex-direction: column; padding: 29px 30px 19px; overflow: hidden; background: linear-gradient(150deg, rgba(28, 57, 43, .85), rgba(15, 33, 27, .85)); }
 .preview-card::after { position: absolute; right: -52px; bottom: -82px; width: 190px; height: 190px; border: 1px solid rgba(211, 183, 120, .12); border-radius: 50%; content: ""; box-shadow: 0 0 0 17px rgba(211,183,120,.025), 0 0 0 36px rgba(211,183,120,.025); pointer-events: none; }
@@ -183,9 +193,17 @@ textarea { display: block; min-height: 118px; padding: 12px 13px; resize: vertic
 .child-view { position: relative; }
 .child-view > .back-button,
 .child-view > .child-intro,
+.child-view > .password-gate,
 .child-view > .envelope-button,
 .child-view > .envelope-hint,
 .child-view > .child-footer { position: relative; z-index: 1; }
+.password-gate { width: min(450px, calc(100% - 32px)); margin: clamp(52px, 12vh, 118px) auto 0; padding: 29px 30px; border: 1px solid rgba(220, 199, 151, .3); border-radius: 5px; background: linear-gradient(145deg, rgba(28, 57, 43, .96), rgba(15, 33, 27, .97)); box-shadow: 0 22px 65px rgba(0,0,0,.3); text-align: left; }
+.password-gate > .eyebrow { text-align: center; }
+.password-gate h1 { margin: 0 0 12px; color: var(--cream); font-size: clamp(29px, 6vw, 39px); line-height: 1.12; text-align: center; }
+.unlock-prompt { margin: 0 0 21px; color: #bdc7ba; font-size: 12px; line-height: 1.7; text-align: center; }
+.unlock-form input { margin-top: 1px; }
+.unlock-form .primary-button { margin-top: 17px; }
+.unlock-error { margin: 12px 0 0; color: #f0d7a4; font-size: 11px; line-height: 1.6; text-align: center; }
 .child-atmosphere { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 50% 42%, rgba(80, 107, 67, .23), transparent 58%); }
 .child-snow { position: absolute; inset: 0; overflow: hidden; }
 .snowflake { position: absolute; top: -12px; width: var(--flake-size); height: var(--flake-size); border-radius: 50%; background: #fff9e9; opacity: .8; box-shadow: 0 0 7px rgba(255,255,255,.55); animation: child-snowfall var(--fall-duration) var(--fall-delay) linear infinite; }
