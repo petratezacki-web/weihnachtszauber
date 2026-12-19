@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10251e">
+    <meta name="description" content="Čarobna božićna pošta za najmlađe.">
+    <title>Čarobna pošta sa Sjevernog pola</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="qrcode-generator.js" defer></script>
+    <script src="qrcode-utf8.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="snowfall" aria-hidden="true"></div>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" id="brandLink" href="#" aria-label="Čarobna pošta sa Sjevernog pola — početna">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span class="brand-name"><span data-copy="brandPole">Sjeverni pol</span><span class="brand-separator" aria-hidden="true">·</span><span data-copy="brandMail">pošta</span></span>
+        </a>
+        <span class="header-note"><span class="status-dot"></span> <span data-copy="headerNote">Otvoreno za čuda</span></span>
+      </header>
+
+      <main>
+        <section id="parentView" class="parent-view">
+          <div class="intro">
+            <p class="eyebrow"><span aria-hidden="true">✧</span> <span data-copy="eyebrow">Posebna dostava sa Sjevernog pola</span> <span aria-hidden="true">✧</span></p>
+            <h1 data-copy="headline">Jedno pismo.<br><em>Bezbroj čarolija.</em></h1>
+            <p class="intro-copy" data-copy="intro">Napišite osobnu božićnu poruku i pripremite maleno iznenađenje koje se otvara uz malo čarolije.</p>
+          </div>
+
+          <div class="composer-grid">
+            <form id="letterForm" class="form-card">
+              <div class="section-heading">
+                <span class="step-number">01</span>
+                <div>
+                  <p class="eyebrow" data-copy="stepOne">Vaša čarolija</p>
+                  <h2 data-copy="formHeading">Pripremite pismo</h2>
+                </div>
+              </div>
+
+              <label for="childName" data-copy="nameLabel">Ime djeteta</label>
+              <input id="childName" name="childName" type="text" maxlength="40" autocomplete="off" required placeholder="npr. Lana">
+
+              <label for="language" data-copy="languageLabel">Jezik pisma</label>
+              <div class="select-wrap">
+                <select id="language" name="language">
+                  <option value="hr">Hrvatski</option>
+                  <option value="de">Deutsch</option>
+                  <option value="en">English</option>
+                </select>
+                <span aria-hidden="true">⌄</span>
+              </div>
+
+              <div class="label-row">
+                <label for="letterText" data-copy="letterLabel">Vaša osobna poruka</label>
+                <span class="optional" data-copy="optional">samo za ovu čaroliju</span>
+              </div>
+              <textarea id="letterText" name="letterText" maxlength="1200" required placeholder="Napišite nekoliko toplih riječi..."></textarea>
+              <div class="form-bottom">
+                <button class="text-button" id="sampleButton" type="button" data-copy="sampleButton">Učitaj izmišljeni primjer</button>
+                <span id="charCount" class="char-count">0 / 1200</span>
+              </div>
+              <button class="primary-button" type="submit">
+                <span data-copy="createButton">Pripremi čarobno pismo</span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+              <p class="privacy-note"><span aria-hidden="true">✧</span> <span data-copy="privacy">Ništa se ne sprema niti šalje. Pismo postoji samo na ovom uređaju dok je stranica otvorena.</span></p>
+            </form>
+
+            <aside class="preview-card" id="previewCard" aria-label="Pregled pisma">
+              <div class="preview-top">
+                <div>
+                  <p class="eyebrow" data-copy="stepTwo">Mali zavir</p>
+                  <h2 data-copy="previewHeading">Vaše pismo</h2>
+                </div>
+                <span class="preview-sparkle" aria-hidden="true">✦</span>
+              </div>
+              <div class="preview-paper">
+                <div class="paper-topline">
+                  <span class="paper-star" aria-hidden="true">✳</span>
+                  <span data-copy="northPole">Sjeverni pol</span>
+                  <span class="paper-star" aria-hidden="true">✳</span>
+                </div>
+                <p id="previewGreeting" class="preview-greeting">Draga/dragi <span id="previewName">prijatelju</span>,</p>
+                <p id="previewMessage" class="preview-message" data-copy="previewPlaceholder">Vaše će se tople riječi pojaviti ovdje...</p>
+                <p id="previewSignoff" class="preview-signoff"><span data-copy="signoff">S ljubavlju,</span> <span data-copy="santa">Djed Božićnjak</span></p>
+                <span class="preview-stamp" aria-hidden="true">N.P.<br>✦</span>
+              </div>
+              <p class="preview-caption"><span aria-hidden="true">✧</span> <span data-copy="previewCaption">Pregled se mijenja dok pišete</span></p>
+            </aside>
+          </div>
+
+          <section id="sharePanel" class="share-panel" aria-labelledby="shareHeading" hidden>
+            <div class="share-panel-heading">
+              <div>
+                <p class="eyebrow" data-copy="shareEyebrow">Slanje sjevernom poštom</p>
+                <h2 id="shareHeading" data-copy="shareHeading">Podijelite čarobno pismo</h2>
+              </div>
+              <span aria-hidden="true">✦</span>
+            </div>
+            <div class="share-warning" role="note">
+              <strong data-copy="shareWarningTitle">Važno za privatnost</strong>
+              <p data-copy="shareWarning">Svatko tko ima ovu poveznicu može pročitati cijelo pismo. Sadržaj je u poveznici, nije šifriran i ne može se opozvati. Podijelite je samo s osobama kojima vjerujete.</p>
+            </div>
+            <div class="share-grid">
+              <div class="qr-card">
+                <div id="qrPlaceholder" class="qr-placeholder" data-copy="qrPlaceholder">QR kod će se pojaviti ovdje</div>
+                <img id="shareQrImage" class="share-qr-image" alt="QR kod za čarobno pismo" hidden>
+              </div>
+              <div class="share-actions">
+                <label for="shareLinkField" data-copy="shareLinkLabel">Jedinstvena poveznica</label>
+                <input id="shareLinkField" class="share-link-field" type="text" readonly>
+                <div class="share-buttons">
+                  <button type="button" class="secondary-button" id="copyLinkButton" data-copy="copyLink">Kopiraj poveznicu</button>
+                  <button type="button" class="secondary-button" id="downloadQrButton" data-copy="downloadQr" disabled>Preuzmi QR kod</button>
+                </div>
+                <button type="button" class="preview-child-button" id="previewLetterButton" data-copy="previewChild">Otvori dječji prikaz</button>
+                <p id="shareStatus" class="share-status" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
+          <div class="bottom-note"><span class="tiny-star" aria-hidden="true">✦</span> <span data-copy="bottomNote">Sačuvajte trenutak. Čarolija ne treba žuriti.</span></div>
+        </section>
+
+        <section id="childView" class="child-view" hidden>
+          <div class="child-atmosphere" aria-hidden="true">
+            <div class="child-snow" id="childSnow"></div>
+            <div class="star-field">
+              <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+            </div>
+            <div class="light-string">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <svg class="fir-branch fir-branch-left" viewBox="0 0 250 190">
+              <path class="fir-stem" d="M-12 8 C55 34 119 92 250 179"/>
+              <path class="fir-needles" d="M10 15L5 46M10 15L42 25M36 29L22 61M36 29L69 40M63 48L42 76M63 48L97 59M92 68L67 96M92 68L128 80M123 95L94 121M123 95L160 108M158 120L126 145M158 120L196 135M194 148L159 171M194 148L229 166"/>
+              <path class="fir-needles fine" d="M22 22L17 48M49 40L38 68M77 58L60 86M108 82L87 110M141 107L119 135M177 133L153 160M30 25L50 35M58 43L77 52M88 64L108 74M120 89L140 100M154 115L174 127M188 141L208 154"/>
+            </svg>
+            <svg class="fir-branch fir-branch-right" viewBox="0 0 250 190">
+              <path class="fir-stem" d="M262 8 C195 34 131 92 0 179"/>
+              <path class="fir-needles" d="M240 15L245 46M240 15L208 25M214 29L228 61M214 29L181 40M187 48L208 76M187 48L153 59M158 68L183 96M158 68L122 80M127 95L156 121M127 95L90 108M92 120L124 145M92 120L54 135M56 148L91 171M56 148L21 166"/>
+              <path class="fir-needles fine" d="M228 22L233 48M201 40L212 68M173 58L190 86M142 82L163 110M109 107L131 135M73 133L97 160M220 25L200 35M192 43L173 52M162 64L142 74M130 89L110 100M96 115L76 127M62 141L42 154"/>
+            </svg>
+          </div>
+          <div class="spark-burst" id="sparkBurst" aria-hidden="true"></div>
+          <button type="button" class="back-button" id="backButton"><span aria-hidden="true">←</span> <span data-copy="backButton">Natrag na pripremu</span></button>
+          <div class="child-intro" id="childIntro">
+            <p class="eyebrow"><span aria-hidden="true">✧</span> <span data-copy="delivery">Dostava iz dalekih krajeva</span> <span aria-hidden="true">✧</span></p>
+            <h1 id="childHeadline">Za tebe, <em>Lana.</em></h1>
+            <p data-copy="openPrompt">Stiglo je pismo sa Sjevernog pola. Dodirni pečat da ga otvoriš.</p>
+          </div>
+          <button type="button" class="envelope-button" id="envelopeButton" aria-label="Otvori čarobnu omotnicu" aria-expanded="false">
+            <span class="envelope-glow" aria-hidden="true"></span>
+            <span class="envelope" aria-hidden="true">
+              <span class="envelope-letter">
+                <span class="letter-mini-heading" data-copy="northPole">Sjeverni pol</span>
+                <span class="letter-mini-greeting" id="envelopeGreeting">Draga/dragi Lana,</span>
+                <span class="letter-mini-text" id="envelopeMessage"></span>
+                <span class="letter-mini-signoff" data-copy="santa">Djed Božićnjak</span>
+              </span>
+              <span class="envelope-back"></span>
+              <span class="envelope-flap"></span>
+              <span class="envelope-front"></span>
+              <span class="wax-seal"><span aria-hidden="true">✦</span></span>
+            </span>
+          </button>
+          <p class="envelope-hint" id="envelopeHint"><span aria-hidden="true">✧</span> <span id="envelopeHintText" data-copy="tapSeal">Dodirni pečat za otvaranje</span> <span aria-hidden="true">✧</span></p>
+          <p id="shareError" class="share-error" role="alert" hidden></p>
+          <section id="letterOverlay" class="letter-overlay" role="dialog" aria-modal="true" aria-labelledby="letterDialogHeading" hidden>
+            <div class="parchment">
+              <div class="parchment-ornament" aria-hidden="true">✦ <span>❧</span> ✦</div>
+              <button type="button" id="closeLetterButton" class="close-letter-button" aria-label="Zatvori pismo">×</button>
+              <p class="letter-kicker" data-copy="letterKicker">Posebna dostava sa Sjevernog pola</p>
+              <h2 id="letterDialogHeading" data-copy="letterHeading">Pismo za tebe</h2>
+              <div class="parchment-rule" aria-hidden="true"><span>✧</span></div>
+              <p id="fullLetterGreeting" class="full-letter-greeting"></p>
+              <p id="fullLetterMessage" class="full-letter-message"></p>
+              <div class="full-letter-signature">
+                <span data-copy="signatureLead">S nježnim pozdravom,</span>
+                <span class="handwritten-signature" id="fullLetterSignature"><span id="fullLetterSignatureText">Djed Božićnjak</span><img id="hrSignature" src="potpis-hr.png" alt="Potpis Djeda Božićnjaka" hidden></span>
+              </div>
+              <div class="parchment-bottom-mark" aria-hidden="true">✧ &nbsp; ✦ &nbsp; ✧</div>
+            </div>
+          </section>
+          <p class="child-footer" data-copy="childFooter">S nježnim pozdravom iz zimskog kraljevstva</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>✦</span>
+        <span data-copy="footer">Napravljen s malo sjeverne čarolije</span>
+        <span>✦</span>
+      </footer>
+    </div>
+  </body>
+</html>
