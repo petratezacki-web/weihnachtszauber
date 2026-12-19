@@ -359,7 +359,7 @@ function validateSharedPayload(payload) {
     payload.name.length > 40 ||
     typeof payload.message !== "string" ||
     !payload.message.trim() ||
-    payload.message.length > 1200 ||
+    payload.message.length > 1400 ||
     !languageIsSupported
   ) {
     throw new Error("Shared letter data is invalid");
@@ -632,7 +632,7 @@ function updatePreview() {
   const message = letterInput.value.trim();
   document.querySelector("#previewName").textContent = name || (activeLanguage === "hr" ? "prijatelju" : activeLanguage === "de" ? "Freund/in" : "friend");
   document.querySelector("#previewMessage").textContent = message || strings.previewPlaceholder;
-  document.querySelector("#charCount").textContent = `${letterInput.value.length} / 1200`;
+  document.querySelector("#charCount").textContent = `${letterInput.value.length} / 1400`;
 }
 
 function clearLetterContents() {

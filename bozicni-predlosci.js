@@ -202,7 +202,7 @@ I wish you a peaceful, warm Christmas and a new year filled with reasons to smil
   const countBox=document.createElement("span");
   counter.parentElement.insertBefore(countBox,counter);
   countBox.appendChild(counter);countBox.appendChild(remainder);
-  function refreshRemaining(){const max=message.maxLength>0?message.maxLength:1200;remainder.textContent=current().remaining(Math.max(0,max-message.value.length));}
+  function refreshRemaining(){const max=message.maxLength>0?message.maxLength:1400;remainder.textContent=current().remaining(Math.max(0,max-message.value.length));}
   function refreshTemplates(){
     const strings=current();
     label.textContent=strings.label;options[0].textContent=strings.placeholder;
@@ -218,7 +218,7 @@ I wish you a peaceful, warm Christmas and a new year filled with reasons to smil
     const title=strings.greet(nameInput.value.trim());
     const body=strings.letters[Number(select.value)];
     const combined=title+"\n\n"+body;
-    const max=message.maxLength>0?message.maxLength:1200;
+    const max=message.maxLength>0?message.maxLength:1400;
     if(combined.length>max){message.value=combined.slice(0,max).replace(/\s+\S*$/,"").trimEnd()+"…";message.value=message.value.slice(0,max);}
     else message.value=combined;
     message.dispatchEvent(new Event("input",{bubbles:true}));
@@ -244,4 +244,98 @@ I wish you a peaceful, warm Christmas and a new year filled with reasons to smil
     .parchment .handwritten-signature { max-width:100%; overflow-wrap:anywhere; }
   `;
   document.head.appendChild(style);
+})();
+(() => {
+  const d = document;
+  const texts = {
+    hr: ["Po potrebi ispravite ime na kartici (npr. Za Lanu, Za Lukasa, Za Marka).","Osobna rečenica za dijete (neobavezno)","Npr. Znam da si ove sezone zabio 10 golova. Nastavi tako!","Dodaj u pismo","Rečenica će biti dodana prije Djedova potpisa.","Nema dovoljno mjesta. Skratite rečenicu ili tekst pisma.","Prije izrade pisma kliknite Dodaj u pismo."],
+    de: ["Bei Bedarf den Namen auf der Karte anpassen (z. B. Für Lukas).","Persönlicher Satz für das Kind (optional)","Z. B. Ich weiß, dass du diese Saison 10 Tore geschossen hast. Weiter so!","Zum Brief hinzufügen","Der Satz wird vor der Unterschrift eingefügt.","Nicht genug Platz. Bitte den Satz oder Brief kürzen.","Bitte zuerst den Satz zum Brief hinzufügen."],
+    en: ["Edit the name on the card if needed (e.g. For Lukas).","Personal sentence for the child (optional)","E.g. I know you scored 10 goals this season. Keep it up!","Add to letter","The sentence will appear before Santa’s signature.","Not enough space. Shorten the sentence or the letter.","Please add the sentence to the letter first."]
+  };
+  const t = () => texts[d.documentElement.lang] || texts.hr;
+  const message = d.querySelector("#letterText");
+  const field = d.querySelector("#christmasCardName");
+  let hint;
+  if (field) {
+    hint = d.createElement("small");
+    hint.style.cssText = "font-size:12px;line-height:1.5;color:#e5cf96";
+    hint.id = "cardNameHint";
+    field.insertAdjacentElement("afterend", hint);
+    field.setAttribute("aria-describedby", hint.id);
+    const qr = d.querySelector("#downloadQrButton");
+    if (qr) new MutationObserver(() => {
+      if (!qr.disabled && d.documentElement.lang === "hr" && field.value === "Za Lukas") field.value = "Za Lukasa";
+    }).observe(qr, {attributes:true,attributeFilter:["disabled"]});
+  }
+  let refresh = () => {};
+  if (message) {
+    const box = d.createElement("div");
+    box.style.cssText = "display:flex;flex-direction:column;gap:6px;margin:12px 0";
+    const label = d.createElement("label");
+    const note = d.createElement("textarea");
+    note.id = "personalChristmasSentence";
+    note.rows = 2;
+    note.maxLength = 400;
+    note.style.minHeight = "64px";
+    label.htmlFor = note.id;
+    const add = d.createElement("button");
+    add.type = "button";
+    add.className = "secondary-button";
+    const help = d.createElement("small");
+    help.style.cssText = "font-size:12px;line-height:1.5";
+    help.setAttribute("aria-live","polite");
+    box.append(label,note,add,help);
+    message.insertAdjacentElement("afterend",box);
+    const combined = () => [message.value.trimEnd(),note.value.trim()].filter(Boolean).join("\n\n");
+    refresh = () => {
+      const s = t();
+      label.textContent = s[1];
+      note.placeholder = s[2];
+      add.textContent = s[3];
+      const hasNote = !!note.value.trim();
+      const tooLong = hasNote && combined().length > message.maxLength;
+      add.disabled = !hasNote || tooLong;
+      help.textContent = tooLong ? s[5] : s[4];
+      note.setCustomValidity(!hasNote ? "" : tooLong ? s[5] : s[6]);
+    };
+    note.addEventListener("input",refresh);
+    message.addEventListener("input",refresh);
+    add.addEventListener("click",() => {
+      if (add.disabled) return;
+      message.value = combined();
+      note.value = "";
+      message.dispatchEvent(new Event("input",{bubbles:true}));
+      refresh();
+    });
+    d.querySelector("#sampleButton")?.addEventListener("click",refresh);
+  }
+  const translate = () => {if(hint) hint.textContent=t()[0];refresh();};
+  translate();
+  new MutationObserver(translate).observe(d.documentElement,{attributes:true,attributeFilter:["lang"]});
+  const overlay = d.querySelector("#letterOverlay");
+  if (overlay) {
+    const style = d.createElement("style");
+    style.textContent = `
+      #christmasGoldDust {position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+      #christmasGoldDust[hidden] {display:none!important}
+      #christmasGoldDust i {position:absolute;top:-14px;background:#ffe4a0;border-radius:50%;box-shadow:0 0 5px 1px #e6b64e;animation:goldDustFall var(--duration) linear infinite;animation-delay:var(--delay)}
+      @keyframes goldDustFall {0%{transform:translate(0,-12px);opacity:0}12%{opacity:.75}80%{opacity:.55}100%{transform:translate(20px,105vh);opacity:0}}
+      @media(prefers-reduced-motion:reduce){#christmasGoldDust{display:none!important}}
+    `;
+    d.head.appendChild(style);
+    const dust = d.createElement("div");
+    dust.id = "christmasGoldDust";
+    dust.setAttribute("aria-hidden","true");
+    dust.hidden = true;
+    for(let i=0;i<24;i++){
+      const dot=d.createElement("i");
+      const size=2+(i%3);
+      dot.style.cssText = "left:"+(i%2 ? 87+(i*7%12) : 1+(i*7%12))+"%;width:"+size+"px;height:"+size+"px;--duration:"+(8+i%6)+"s;--delay:-"+(i*.67)+"s";
+      dust.appendChild(dot);
+    }
+    d.body.appendChild(dust);
+    const sync = () => {dust.hidden=overlay.hidden || !overlay.classList.contains("is-visible");};
+    new MutationObserver(sync).observe(overlay,{attributes:true,attributeFilter:["hidden","class"]});
+    sync();
+  }
 })();
