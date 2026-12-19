@@ -219,7 +219,7 @@ function setCopy(language) {
   document.querySelector("#childName").placeholder = strings.namePlaceholder;
   document.querySelector("#letterText").placeholder = strings.letterPlaceholder;
   document.querySelector("#previewCard").setAttribute("aria-label", strings.previewAriaLabel);
-  document.querySelector("#previewGreeting").firstChild.textContent = strings.dear + " ";
+document.querySelector("#previewGreeting").style.display = "none";
   document.querySelector("#envelopeButton").setAttribute("aria-label", strings.envelopeLabel);
   document.querySelector("#brandLink").setAttribute("aria-label", strings.brandAriaLabel);
   closeLetterButton.setAttribute("aria-label", strings.closeLetter);
@@ -671,9 +671,9 @@ function showChildView() {
 
 function populateLetterContents() {
   const strings = copy[letter.language];
-  document.querySelector("#envelopeGreeting").textContent = strings.greeting.replace("{name}", letter.name);
+document.querySelector("#envelopeGreeting").textContent = "";
   document.querySelector("#envelopeMessage").textContent = letter.message;
-  document.querySelector("#fullLetterGreeting").textContent = strings.greeting.replace("{name}", letter.name);
+document.querySelector("#fullLetterGreeting").textContent = "";
   document.querySelector("#fullLetterMessage").textContent = letter.message;
 
   const signatureText = document.querySelector("#fullLetterSignatureText");
