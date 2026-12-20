@@ -94,7 +94,7 @@
   const isMobile=appleMobile||/Android|Mobile/i.test(navigator.userAgent);
   const helpDetails=make("details","simple-print-help"),helpSummary=make("summary");
   helpDetails.append(helpSummary,hint,printAdvice);box.append(helpDetails);
-  let applePdfFile=null, shareUnavailable=false;
+  const photoAdvice=make("p","simple-pdf-info"); info.after(photoAdvice); let applePdfFile=null, shareUnavailable=false;
   const pngResetters=[];
   let generation=0,timer=null,running=false,queued=false,pdf=null,url="",previewUrl="",filename="",state="idle",customStatus="";
   function release(){
@@ -113,7 +113,14 @@
     send.hidden=!shareable||nativeApple;
     hint.textContent=i.print;printAdvice.textContent=i.browser;browserHelp.textContent=i.browser;helpSummary.textContent=i.help;
     info.textContent=nativeApple?i.ios:(isMobile&&!shareable?i.android:(shareable?i.native:i.desktop));
-    info.hidden=!pdf;helpDetails.hidden=!pdf;sizeWarning.textContent=s.sizeWarning;sizeWarning.hidden=!pdf||size.value!=="a6";copyHelp.textContent=s.copyHelp;
+    info.hidden=!pdf;
+    photoAdvice.textContent=({
+      hr:"Nemaš pisač? U odjeljku Još mogućnosti za preuzimanje spremi božićnu karticu kao sliku (PNG) i izradi fotografiju na fotoautomatu, primjerice u dm-u. Preporučujemo 13 × 18 cm ili veće, bez obrezivanja. Nakon ispisa provjeri QR kod.",
+      de:"Kein Drucker? Speichere die Weihnachtskarte unter Weitere Download-Optionen als Bild (PNG) und drucke sie am Fotoautomaten, zum Beispiel bei dm. Empfohlen: 13 × 18 cm oder größer, ohne Beschnitt. Teste danach den QR-Code.",
+      en:"No printer? Save the Christmas card as an image (PNG) under More download options and print it at a photo kiosk, such as dm. Recommended: 13 × 18 cm or larger, without cropping. Test the printed QR code."
+    })[d.documentElement.lang]||"";
+    photoAdvice.hidden=qr.disabled||!image.getAttribute("src");
+    helpDetails.hidden=!pdf;sizeWarning.textContent=s.sizeWarning;sizeWarning.hidden=!pdf||size.value!=="a6";copyHelp.textContent=s.copyHelp;
     save.disabled=send.disabled=!pdf;
     open.hidden=!pdf||nativeApple;retry.hidden=state!=="failed";
     status.textContent=customStatus||({building:s.building,ready:i.ready,failed:s.failed}[state]||"");
