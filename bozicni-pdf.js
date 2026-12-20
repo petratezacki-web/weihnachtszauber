@@ -85,27 +85,39 @@
   const nativeAvailable=()=>typeof File==="function"&&typeof navigator.share==="function"&&typeof navigator.canShare==="function";
   function fileFor(blob,name,type){try{return new File([blob],name,{type});}catch(e){return null;}}
   function canSend(file){try{return !!file&&nativeAvailable()&&navigator.canShare({files:[file]});}catch(e){return false;}}
-  let applePdfFile=null;
+  const easy={
+    hr:{preview:"Tvoja božićna kartica",save:"Spremi karticu za ispis (PDF)",apple:"Spremi, pošalji ili ispiši karticu",open:"Otvori PDF za ispis",send:"Pošalji karticu",ready:"Kartica je spremna!",ios:"U izborniku odaberi Ispis, Spremi u Datoteke ili WhatsApp.",android:"Za ispis otvori PDF i odaberi Ispis. Za slanje: spremi PDF, otvori WhatsApp → spajalica → Dokument i odaberi PDF iz Preuzimanja.",native:"Za ispis otvori PDF i odaberi Ispis. Bez pisača? Pošalji PDF nekome tko ga može ispisati.",desktop:"Za ispis otvori PDF i klikni ikonu pisača. Bez pisača? Spremi PDF i priloži ga poruci ili e-mailu.",requested:"Preuzimanje je pokrenuto. Potraži PDF u mapi Preuzimanja.",print:"Ispis na A4 papiru, stvarna veličina (100 %).",browser:"Ako preuzimanje ne radi, otvori aplikaciju izravno u Safariju ili Chromeu.",help:"Pomoć za ispis i slanje",shareError:"Izravno slanje nije dostupno. Spremi PDF i priloži ga kao dokument u WhatsAppu ili e-mailu."},
+    de:{preview:"Deine Weihnachtskarte",save:"Karte zum Drucken speichern (PDF)",apple:"Karte speichern, senden oder drucken",open:"PDF zum Drucken öffnen",send:"Karte senden",ready:"Deine Karte ist fertig!",ios:"Wähle im Menü Drucken, In Dateien sichern oder WhatsApp.",android:"Zum Drucken die PDF öffnen und Drucken wählen. Zum Senden: PDF speichern, in WhatsApp Büroklammer → Dokument wählen und die PDF aus Downloads anhängen.",native:"Zum Drucken die PDF öffnen und Drucken wählen. Ohne Drucker? Sende die PDF an jemanden, der sie ausdrucken kann.",desktop:"Zum Drucken die PDF öffnen und auf das Druckersymbol klicken. Ohne Drucker? Die PDF speichern und einer Nachricht oder E-Mail anhängen.",requested:"Download angefordert. Die PDF findest du im Ordner Downloads.",print:"Auf A4 in tatsächlicher Größe (100 %) drucken.",browser:"Falls der Download nicht klappt, öffne die Anwendung direkt in Safari oder Chrome.",help:"Hilfe zum Drucken und Senden",shareError:"Direktes Senden ist nicht verfügbar. Speichere die PDF und hänge sie als Dokument in WhatsApp oder E-Mail an."},
+    en:{preview:"Your Christmas card",save:"Save card for printing (PDF)",apple:"Save, send or print the card",open:"Open PDF to print",send:"Send card",ready:"Your card is ready!",ios:"In the menu, choose Print, Save to Files or WhatsApp.",android:"To print, open the PDF and select Print. To send: save the PDF, open WhatsApp → paperclip → Document, and select the PDF from Downloads.",native:"To print, open the PDF and select Print. No printer? Send the PDF to someone who can print it.",desktop:"To print, open the PDF and click the printer icon. No printer? Save the PDF and attach it to a message or email.",requested:"Download requested. Look for the PDF in Downloads.",print:"Print on A4 at actual size (100%).",browser:"If downloading does not work, open the app directly in Safari or Chrome.",help:"Printing and sending help",shareError:"Direct sharing is unavailable. Save the PDF and attach it as a document in WhatsApp or email."}
+  };
+  const e=()=>easy[d.documentElement.lang]||easy.hr;
+  const isMobile=appleMobile||/Android|Mobile/i.test(navigator.userAgent);
+  const helpDetails=make("details","simple-print-help"),helpSummary=make("summary");
+  helpDetails.append(helpSummary,hint,printAdvice);box.append(helpDetails);
+  let applePdfFile=null, shareUnavailable=false;
   const pngResetters=[];
   let generation=0,timer=null,running=false,queued=false,pdf=null,url="",previewUrl="",filename="",state="idle",customStatus="";
   function release(){
     if(url)URL.revokeObjectURL(url);
     if(previewUrl)URL.revokeObjectURL(previewUrl);
-    url=previewUrl="";pdf=null;filename="";applePdfFile=null;
+    url=previewUrl="";pdf=null;filename="";applePdfFile=null;shareUnavailable=false;
     preview.removeAttribute("src");preview.hidden=true;
     open.removeAttribute("href");
   }
   function paint(){
-    const s=t();
-    title.textContent=s.preview;preview.alt=s.preview;
-    const nativeApple=appleMobile&&canSend(applePdfFile);
-    save.textContent=nativeApple?at().save:s.save;open.textContent=s.open;send.textContent=s.send;retry.textContent=s.retry;
-    send.hidden=nativeApple;
-    hint.textContent=s.hint;info.textContent=nativeApple?at().hint:s.saveHint;printAdvice.textContent=s.browser;browserHelp.textContent=s.browser;
-    sizeWarning.textContent=s.sizeWarning;sizeWarning.hidden=size.value!=="a6";copyHelp.textContent=s.copyHelp;
+    const s=t(),i=e();
+    const shareable=!shareUnavailable&&canSend(applePdfFile);
+    const nativeApple=appleMobile&&shareable;
+    title.textContent=i.preview;preview.alt=i.preview;
+    save.textContent=nativeApple?i.apple:i.save;open.textContent=i.open;send.textContent=i.send;retry.textContent=s.retry;
+    send.hidden=!shareable||nativeApple;
+    hint.textContent=i.print;printAdvice.textContent=i.browser;browserHelp.textContent=i.browser;helpSummary.textContent=i.help;
+    info.textContent=nativeApple?i.ios:(isMobile&&!shareable?i.android:(shareable?i.native:i.desktop));
+    info.hidden=!pdf;helpDetails.hidden=!pdf;sizeWarning.textContent=s.sizeWarning;sizeWarning.hidden=!pdf||size.value!=="a6";copyHelp.textContent=s.copyHelp;
     save.disabled=send.disabled=!pdf;
     open.hidden=!pdf||nativeApple;retry.hidden=state!=="failed";
-    status.textContent=customStatus||({building:s.building,ready:s.ready,failed:s.failed}[state]||"");
+    status.textContent=customStatus||({building:s.building,ready:i.ready,failed:s.failed}[state]||"");
+    status.hidden=!status.textContent;
   }
   function schedule(){
     generation++;
@@ -129,7 +141,7 @@
       const jpg=await canvasBlob(small,"image/jpeg",.94);
       if(rev!==generation)return;
       pdf=p;filename=rendered.baseName+"-A4-"+rendered.paperSize.toUpperCase()+".pdf";
-      applePdfFile=appleMobile?fileFor(pdf,filename,"application/pdf"):null;
+      applePdfFile=fileFor(pdf,filename,"application/pdf");
       url=URL.createObjectURL(pdf);previewUrl=URL.createObjectURL(jpg);
       preview.src=previewUrl;preview.hidden=false;open.href=url;
       state="ready";paint();
@@ -138,9 +150,9 @@
   }
   save.addEventListener("click",()=>{
     if(!pdf)return;
-    if(appleMobile&&canSend(applePdfFile)){sendPdf();return;}
+    if(appleMobile&&!shareUnavailable&&canSend(applePdfFile)){sendPdf();return;}
     const a=make("a");a.href=url;a.download=filename;d.body.append(a);a.click();a.remove();
-    customStatus=t().saveHint;paint();
+    customStatus=e().requested;paint();
   });
   async function sendPdf(){
     if(!pdf)return;
@@ -148,7 +160,7 @@
       const file=applePdfFile||fileFor(pdf,filename,"application/pdf");
       if(!canSend(file))throw new Error("Cannot share file");
       await navigator.share({files:[file],title:t().preview});
-    }catch(error){if(error.name!=="AbortError"){customStatus=appleMobile?at().unsupported:t().shareFallback;paint();}}
+    }catch(error){if(error.name!=="AbortError"){shareUnavailable=true;customStatus=e().shareError;paint();}}
   }
   send.addEventListener("click",sendPdf);
   // On iPhone the in-app browser may ignore blob downloads. Prepare a real PNG,
@@ -159,7 +171,7 @@
       const pngStatus=make("p","simple-pdf-status");pngStatus.setAttribute("role","status");button.after(pngStatus);
       let prepared=null,rev=-1,busy=false;
       const label=()=>isPrint?at().pngPrint:at().png;
-      function refresh(){button.textContent=busy?at().prepare:label();}
+      function refresh(){if(!isPrint)button.textContent=busy?at().prepare:label();}
       pngResetters.push(()=>{prepared=null;pngStatus.textContent="";refresh();});
       button.addEventListener("click",async event=>{
         if(button.disabled)return;
@@ -183,8 +195,6 @@
         finally{busy=false;refresh();}
       },true);
       new MutationObserver(()=>{prepared=null;refresh();}).observe(d.documentElement,{attributes:true,attributeFilter:["lang"]});
-      // Card scripts may translate their own labels after input updates.
-      new MutationObserver(()=>{if(button.textContent!==(busy?at().prepare:label()))refresh();}).observe(button,{childList:true,characterData:true,subtree:true});
       refresh();
     }
   }
@@ -205,7 +215,11 @@
     .simple-parent .simple-pdf-controls label{margin:0}
     .simple-parent .simple-pdf-save{width:100%;min-height:49px;padding:10px;border:1px solid #e0c58c;border-radius:5px;background:#e8c68a;color:#243b2c;font-size:15px;font-weight:700}
     .simple-parent .simple-pdf-save:disabled{opacity:.5}
-    .simple-parent .simple-pdf-controls [hidden]{display:none!important}
+    .simple-parent .simple-pdf-box [hidden]{display:none!important}
+    .simple-parent .simple-print-help{border:1px solid rgba(211,183,120,.25);border-radius:8px;padding:8px 10px;color:#e5cf96;font-size:12px}
+    .simple-parent .simple-print-help summary{cursor:pointer;font-weight:600}
+    .simple-parent .simple-print-help p{margin:8px 0 0}
+    .simple-parent .simple-pdf-controls .simple-pdf-save,.simple-parent .simple-pdf-controls .simple-pdf-open{border-radius:12px}
     .simple-parent .simple-pdf-open{display:block;text-align:center;border:1px solid #b99b63;padding:10px;border-radius:4px;color:#f5e5bb;font-size:14px;text-decoration:none}
     .simple-parent .simple-pdf-controls .secondary-button{min-height:43px;font-size:14px;width:100%}
     .simple-parent .simple-pdf-info,.simple-parent .simple-pdf-status{margin:0;font-size:12px;line-height:1.55;color:#e5cf96}
