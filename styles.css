@@ -351,3 +351,4 @@ html[lang="hr"] #fullLetterSignature {
     background-position: right center;
     background-size: contain;
 }
+#parentView .form-card, #parentView .preview-card, #parentView .share-panel { border-radius: 20px; } #parentView input:not([type="checkbox"]), #parentView textarea, #parentView select { border-radius: 12px; } #parentView .primary-button, #parentView .secondary-button, #parentView .simple-disclosure, #parentView .simple-pdf-box, #parentView .simple-pdf-save, #parentView .simple-pdf-open { border-radius: 12px; }

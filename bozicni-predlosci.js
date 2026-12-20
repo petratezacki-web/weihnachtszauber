@@ -4,7 +4,7 @@
   const languages = {
     hr: {
       label: "Odaberi predložak pisma (neobavezno)",
-      placeholder: "Odaberi jedan od pet predložaka…",
+      placeholder: "Odaberi jedan od osam predložaka…",
       insert: "Umetni predložak",
       help: "Predložak zamjenjuje postojeću poruku. Nakon umetanja slobodno promijenite tekst i dodajte osobne detalje.",
       remaining: n => "Preostalo: " + n + " znakova",
@@ -65,7 +65,7 @@ Neka te dobrota prati kamo god kreneš. Čuvaj ljude koje voliš, uživaj u tren
       ]
     },
     de: {
-      label:"Briefvorlage auswählen (optional)",placeholder:"Eine von fünf Vorlagen wählen…",insert:"Vorlage einfügen",
+      label:"Briefvorlage auswählen (optional)",placeholder:"Eine von acht Vorlagen wählen…",insert:"Vorlage einfügen",
       help:"Die Vorlage ersetzt den bisherigen Text. Danach können Sie persönliche Details ergänzen und alles verändern.",
       remaining:n=>"Noch "+n+" Zeichen verfügbar",
       greet:name=>name?"Hallo "+name+"!":"Hallo, liebes Kind!",
@@ -119,7 +119,7 @@ Ich wünsche dir ein ruhiges, warmes Weihnachtsfest und ein neues Jahr mit viele
       ]
     },
     en: {
-      label:"Choose a letter template (optional)",placeholder:"Choose one of five templates…",insert:"Insert template",
+      label:"Choose a letter template (optional)",placeholder:"Choose one of eight templates…",insert:"Insert template",
       help:"The template replaces the current message. You can edit it afterwards and add your own personal details.",
       remaining:n=>n+" characters remaining",
       greet:name=>name?"Hello, "+name+"!":"Hello, my dear friend!",
@@ -177,6 +177,127 @@ I wish you a peaceful, warm Christmas and a new year filled with reasons to smil
       ]
     }
   };
+  // Further optional templates, without changing any of the original five.
+  const extra = {
+    hr: {
+      titles: ["Kratko i veselo pismo","Pismo o talentima i snovima","Pismo za godinu punu promjena"],
+      letters: [
+        `Ho, ho, ho! Šaljem ti veliki pozdrav sa snježnog Sjevernog pola!
+
+Moji su vilenjaci upravo zamotali posljednje darove, a Rudolf nestrpljivo čeka da poletimo. Čak su i zvončići na mojim saonicama spremni za najljepšu noć u godini!
+
+Za tebe sam pripremio malo posebne božićne čarolije. Neka ti ovo jutro bude puno smijeha, zagrljaja, iznenađenja i topline doma.
+
+Imam za tebe i jednu malu božićnu misiju: danas barem jednoj osobi izmami osmijeh. Tako i ti možeš širiti čaroliju, baš poput mojih vilenjaka.
+
+Uživaj u svakom trenutku i ne zaboravi da si predivna i jedinstvena osoba.
+
+Sretan Božić!`,
+        `Ove božićne noći, dok zvijezde sjaje iznad mojih saonica, želim ti reći nešto važno.
+
+Svatko od nas u sebi nosi neki poseban dar. Možda ga pronalaziš u sportu, glazbi, crtanju, učenju, stvaranju ili u tome kako svojim osmijehom razveseliš druge. Ponekad nam treba malo vremena da otkrijemo što nas istinski raduje.
+
+Nemoj zaboraviti da svaki trening, svaki pokušaj i svaki mali napredak vrijede. Ne moraš uvijek pobijediti niti sve napraviti savršeno. Najljepše je kada nešto radiš srcem i pritom uživaš.
+
+U godini koja dolazi želim ti hrabrosti za nove izazove, strpljenja kada je teško i puno trenutaka u kojima ćeš s ponosom reći: Uspjelo mi je!
+
+Sanjaj velike snove, vjeruj u sebe i ne zaboravi odmoriti se, igrati i smijati.
+
+Sa Sjevernog pola šaljem ti veliku dozu božićne čarolije!`,
+        `Dok danas iz svoje snježne radionice šaljem božićnu poštu, razmišljam o svim malim i velikim promjenama koje jedna godina može donijeti.
+
+Ponekad je pred nama puno lijepih iznenađenja, a ponekad se moramo priviknuti na nešto novo. Nije uvijek lako biti hrabar, i sasvim je u redu ako ti ponekad treba zagrljaj, razgovor ili malo vremena.
+
+Želim da znaš da ne moraš sve učiniti samostalno. Uz tebe su ljudi kojima je stalo do tebe i koji ti mogu pružiti podršku.
+
+Ponos možeš pronaći i u malim stvarima: u pokušaju, u novom prijateljstvu, u lijepoj riječi ili u trenutku kada odlučiš ponovno pokušati.
+
+Neka te Božić podsjeti koliko vrijediš i koliko si voljena osoba. Želim ti novu godinu punu radosti, mirnih trenutaka, novih otkrića i toplih uspomena.
+
+Iz dalekog Sjevernog pola šaljem ti jedan veliki, čarobni zagrljaj!`
+      ]
+    },
+    de: {
+      titles:["Kurzer, fröhlicher Brief","Brief über Talente und Träume","Brief für ein Jahr voller Veränderungen"],
+      letters:[
+        `Ho, ho, ho! Ganz liebe Grüße vom verschneiten Nordpol!
+
+Meine Wichtel haben gerade die letzten Geschenke eingepackt und Rudolf wartet schon ungeduldig auf den Abflug. Sogar die Glöckchen an meinem Schlitten sind bereit für die schönste Nacht des Jahres!
+
+Für dich habe ich ein wenig besonderen Weihnachtszauber vorbereitet. Ich wünsche dir einen Morgen voller Lachen, Umarmungen, Überraschungen und Wärme.
+
+Ich habe auch eine kleine Weihnachtsmission für dich: Bring heute mindestens einen Menschen zum Lächeln. So kannst auch du ein Stück Weihnachtszauber verbreiten, genau wie meine Wichtel.
+
+Genieße jeden Augenblick und vergiss nicht, dass du wunderbar und einzigartig bist.
+
+Frohe Weihnachten!`,
+        `Heute Nacht, während die Sterne über meinem Schlitten leuchten, möchte ich dir etwas Wichtiges sagen.
+
+Jeder Mensch trägt eine besondere Gabe in sich. Vielleicht entdeckst du deine beim Sport, in der Musik, beim Malen, Lernen, Gestalten oder darin, anderen ein Lächeln zu schenken. Manchmal braucht es etwas Zeit, herauszufinden, was uns wirklich Freude macht.
+
+Denk daran, dass jedes Training, jeder Versuch und jeder kleine Fortschritt wertvoll sind. Du musst nicht immer gewinnen oder alles perfekt machen. Am schönsten ist es, wenn du etwas mit Freude und von Herzen tust.
+
+Für das kommende Jahr wünsche ich dir Mut für neue Herausforderungen, Geduld, wenn etwas schwierig ist, und viele Momente, in denen du stolz sagen kannst: Ich habe es geschafft!
+
+Träume groß, glaube an dich und vergiss nicht, dich auszuruhen, zu spielen und zu lachen.
+
+Ich schicke dir eine große Portion Weihnachtszauber vom Nordpol!`,
+        `Während ich heute aus meiner verschneiten Werkstatt Weihnachtspost verschicke, denke ich an all die großen und kleinen Veränderungen, die ein Jahr mit sich bringen kann.
+
+Manchmal warten schöne Überraschungen auf uns, manchmal müssen wir uns an etwas Neues gewöhnen. Es ist nicht immer leicht, mutig zu sein, und es ist vollkommen in Ordnung, wenn du manchmal eine Umarmung, ein Gespräch oder etwas Zeit brauchst.
+
+Du musst nicht alles allein schaffen. Es gibt Menschen, denen du wichtig bist und die dich unterstützen können.
+
+Auch kleine Dinge können dich stolz machen: ein Versuch, eine neue Freundschaft, ein freundliches Wort oder der Moment, in dem du beschließt, es noch einmal zu versuchen.
+
+Weihnachten soll dich daran erinnern, wie wertvoll du bist und dass du geliebt wirst. Ich wünsche dir ein neues Jahr voller Freude, ruhiger Momente, neuer Entdeckungen und schöner Erinnerungen.
+
+Eine große, zauberhafte Umarmung vom Nordpol!`
+      ]
+    },
+    en: {
+      titles:["Short and cheerful letter","Letter about talents and dreams","Letter for a year of changes"],
+      letters:[
+        `Ho, ho, ho! Warm greetings from the snowy North Pole!
+
+My elves have just wrapped the last presents, and Rudolph is eagerly waiting for take-off. Even the bells on my sleigh are ready for the most magical night of the year!
+
+I have prepared a little extra Christmas magic just for you. I hope this morning is filled with laughter, hugs, surprises and the warmth of home.
+
+I also have a little Christmas mission for you: make at least one person smile today. That way, you can spread a little magic too, just like my elves.
+
+Enjoy every moment and remember that you are wonderful and unique.
+
+Merry Christmas!`,
+        `Tonight, as the stars shine above my sleigh, I want to tell you something important.
+
+Every person has a special gift. Perhaps you discover yours in sport, music, drawing, learning, creating, or making others smile. Sometimes it takes a little time to find what truly brings us joy.
+
+Remember that every practice, every attempt and every small step forward matters. You do not always have to win or do everything perfectly. What matters most is finding something you love and doing it with all your heart.
+
+For the coming year, I wish you courage for new challenges, patience when things are difficult, and many moments when you can proudly say: I did it!
+
+Dream big, believe in yourself, and remember to rest, play and laugh along the way.
+
+I am sending you a big helping of Christmas magic from the North Pole!`,
+        `As I send Christmas mail from my snowy workshop today, I am thinking about all the small and big changes a year can bring.
+
+Sometimes beautiful surprises await us, and sometimes we have to get used to something new. Being brave is not always easy, and it is perfectly fine to need a hug, a conversation or a little time.
+
+You do not have to do everything on your own. There are people who care about you and can support you.
+
+You can find something to be proud of in the little things too: trying, making a new friend, saying something kind or deciding to give something another go.
+
+May Christmas remind you how important you are and how much you are loved. I wish you a new year filled with joy, peaceful moments, new discoveries and warm memories.
+
+A big, magical hug from the faraway North Pole!`
+      ]
+    }
+  };
+  Object.keys(extra).forEach(lang=>{
+    languages[lang].titles.push(...extra[lang].titles);
+    languages[lang].letters.push(...extra[lang].letters);
+  });
   const current = () => languages[document.documentElement.lang] || languages.hr;
   const nameInput = document.querySelector("#childName");
   const message = document.querySelector("#letterText");
@@ -188,7 +309,7 @@ I wish you a peaceful, warm Christmas and a new year filled with reasons to smil
   const select = document.createElement("select");
   select.id="christmasTemplateChoice"; label.htmlFor=select.id;
   const options=[];
-  for(let i=0;i<6;i++){const o=document.createElement("option");o.value=i===0?"":String(i-1);select.appendChild(o);options.push(o);}
+  for(let i=0;i<=languages.hr.titles.length;i++){const o=document.createElement("option");o.value=i===0?"":String(i-1);select.appendChild(o);options.push(o);}
   const button = document.createElement("button");
   button.type="button";button.id="insertChristmasTemplate";button.className="secondary-button";
   const help = document.createElement("small");
@@ -232,6 +353,11 @@ I wish you a peaceful, warm Christmas and a new year filled with reasons to smil
   // The letter scrolls as a whole; the double border stays around the whole parchment.
   const style=document.createElement("style");
   style.textContent=`
+    body:has(#parentView:not([hidden])) {
+      background:radial-gradient(ellipse at 50% 0%,rgba(74,114,83,.38),transparent 47rem),radial-gradient(ellipse at 50% 95%,rgba(105,65,57,.15),transparent 36rem),#1c382c;
+    }
+    #parentView .form-card {background:rgba(30,57,44,.84);border-color:rgba(211,183,120,.25)}
+    #parentView .share-panel {background:linear-gradient(145deg,rgba(42,72,54,.93),rgba(25,49,38,.96))}
     .letter-overlay { align-items:start; }
     .letter-overlay .parchment { max-height:none; overflow:visible; margin-block:auto; box-sizing:border-box; }
     html[lang="hr"] #fullLetterSignature {
@@ -242,6 +368,100 @@ I wish you a peaceful, warm Christmas and a new year filled with reasons to smil
     #hrSignature { width:min(240px,100%); max-width:100%; height:auto; }
     #hrSignature[hidden], #fullLetterSignatureText[hidden] { display:none !important; }
     .parchment .handwritten-signature { max-width:100%; overflow-wrap:anywhere; }
+    /* Modern, luminous reading card; the paper still grows with the letter. */
+    #letterOverlay {
+      background:radial-gradient(ellipse at 50% 12%,rgba(83,101,64,.55),transparent 62%),rgba(10,25,20,.90);
+    }
+    #letterOverlay .parchment {
+      color:#314039;
+      border:1px solid #e8cc94;
+      border-radius:22px;
+      background:
+        radial-gradient(ellipse at 0% 0%,#ffe8c9 0%,transparent 34%),
+        radial-gradient(ellipse at 100% 100%,#f8e5e1 0%,transparent 34%),
+        linear-gradient(155deg,#fffdfa 0%,#fff9ee 56%,#fffdf7 100%);
+      box-shadow:0 20px 70px rgba(0,0,0,.4),0 0 34px rgba(229,190,103,.20);
+      padding-block:clamp(34px,6vw,58px) 40px;
+    }
+    #letterOverlay .parchment::before {
+      inset:8px;
+      border:1px solid rgba(181,137,67,.40);
+      border-radius:16px;
+      pointer-events:none;
+    }
+    #letterOverlay .parchment::after {
+      inset:12px;
+      border:0;
+      border-radius:13px;
+      background:
+        radial-gradient(circle at 3% 3%,#d1a353 0 1px,transparent 2.5px),
+        radial-gradient(circle at 5% 7%,#ead4a6 0 1px,transparent 2px),
+        radial-gradient(circle at 96% 4%,#e0b679 0 1px,transparent 2.5px),
+        radial-gradient(circle at 4% 96%,#e0b679 0 1px,transparent 2.5px),
+        radial-gradient(circle at 95% 96%,#d1a353 0 1px,transparent 2.5px);
+      pointer-events:none;
+    }
+    #letterOverlay .parchment-ornament {
+      display:flex;align-items:center;justify-content:center;gap:12px;
+      width:100%;height:34px;
+      margin:0 auto 12px;font-size:0;
+    }
+    #letterOverlay .parchment-ornament span {font-size:0;margin:0;}
+    #letterOverlay .parchment-ornament::before,
+    #letterOverlay .parchment-ornament::after,
+    #letterOverlay .parchment-ornament span::before {
+      content:"✦";display:block;color:#b48640;
+      font:normal 13px/1 Georgia,serif;
+      text-shadow:0 0 9px rgba(225,172,78,.65);
+      animation:letterTwinkle 3s ease-in-out infinite alternate;
+    }
+    #letterOverlay .parchment-ornament span::before {
+      font-size:29px;color:#c3934e;animation-delay:-1.1s;
+    }
+    #letterOverlay .parchment-ornament::after {animation-delay:-2.1s}
+    @keyframes letterTwinkle {0%{opacity:.52}100%{opacity:1}}
+    #letterOverlay .letter-kicker {color:#87632e;letter-spacing:.14em;font-size:10px;line-height:1.55}
+    #letterOverlay #letterDialogHeading {
+      color:#30483d;
+      font-size:clamp(30px,6.6vw,42px);
+      letter-spacing:-.02em;
+      line-height:1.12;
+    }
+    #letterOverlay .parchment-rule {color:#b98c45;margin:17px 0 23px}
+    #letterOverlay .parchment-rule span {font-size:18px}
+    #letterOverlay .parchment-rule::before,
+    #letterOverlay .parchment-rule::after {background:linear-gradient(90deg,transparent,#d9bc86)}
+    #letterOverlay .parchment-rule::after {transform:scaleX(-1)}
+    #letterOverlay .full-letter-greeting,
+    #letterOverlay .full-letter-message {
+      font-family:"DM Sans","Segoe UI",Arial,sans-serif;
+      color:#34443c;
+      font-size:clamp(16px,2.7vw,18px);
+      line-height:1.82;
+      font-weight:400;
+    }
+    #letterOverlay .full-letter-message {text-wrap:pretty;}
+    #letterOverlay .full-letter-signature {color:#74583b;margin-top:30px}
+    #letterOverlay .parchment-bottom-mark {
+      color:#b48640;font-size:14px;letter-spacing:.34em;margin-top:27px;
+      text-shadow:0 0 10px rgba(218,167,73,.38);
+    }
+    #letterOverlay #christmasMusicToggle {
+      border-radius:100px!important;background:#fff9ed!important;
+      color:#774235!important;border-color:#debd88!important;
+    }
+    #letterOverlay .close-letter-button {background:#fffaf1;border-color:#debd88;color:#634d36}
+    @media(max-width:380px){
+      #letterOverlay .parchment {border-radius:17px;padding-inline:24px}
+      #letterOverlay .parchment::before {border-radius:12px}
+      #letterOverlay .letter-kicker {font-size:9px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      #letterOverlay .parchment-ornament::before,
+      #letterOverlay .parchment-ornament::after,
+      #letterOverlay .parchment-ornament span::before {animation:none!important}
+    }
+
   `;
   document.head.appendChild(style);
 })();
@@ -338,4 +558,133 @@ I wish you a peaceful, warm Christmas and a new year filled with reasons to smil
     new MutationObserver(sync).observe(overlay,{attributes:true,attributeFilter:["hidden","class"]});
     sync();
   }
+})();
+
+/* A brief introduction only when opening the parent application, never a shared letter. */
+(() => {
+  "use strict";
+  if(window.location.hash.startsWith("#letter=")) return;
+  const d=document,parent=d.querySelector("#parentView"),language=d.querySelector("#language");
+  if(!parent||parent.hidden||!language||d.querySelector("#christmasWelcome"))return;
+  const messages={
+    hr:{
+      title:"Malo drugačija božićna čarolija",
+      intro:"Naša djeca rastu, tehnologija napreduje, ali čarolija Božića ne mora nestati. Djed Božićnjak pronašao je novi put do dječjih srca!",
+      steps:[
+        "Odaberi jedno od osam pisama sa Sjevernog pola i uredi ga po svome ili napiši potpuno osobno pismo.",
+        "Spremi božićnu karticu kao PDF, ispiši je i na božićno jutro ostavi ispod bora uz darove.",
+        "Neka dijete svojim mobitelom skenira QR kod na kartici i otkrije čarobno pismo napisano samo za njega."
+      ],
+      free:"Besplatno, bez registracije i instalacije.",
+      start:"Kreni s izradom pisma",close:"Zatvori dobrodošlicu",lang:"Jezik",help:"Kako radi?"
+    },
+    de:{
+      title:"Ein ganz besonderer Weihnachtszauber",
+      intro:"Unsere Kinder wachsen, die Technik entwickelt sich, doch der Weihnachtszauber muss nicht verschwinden. Der Weihnachtsmann hat einen neuen Weg in die Herzen der Kinder gefunden!",
+      steps:[
+        "Wähle einen von acht Briefen vom Nordpol, passe ihn an oder schreibe deinen eigenen persönlichen Brief.",
+        "Speichere die Weihnachtskarte als PDF, drucke sie aus und lege sie am Weihnachtsmorgen zu den Geschenken unter den Baum.",
+        "Dein Kind scannt den QR-Code auf der Karte mit seinem Handy und entdeckt einen zauberhaften Brief, der nur für es geschrieben wurde."
+      ],
+      free:"Kostenlos, ohne Anmeldung und Installation.",
+      start:"Weihnachtsbrief gestalten",close:"Willkommen schließen",lang:"Sprache",help:"Wie funktioniert es?"
+    },
+    en:{
+      title:"A little different Christmas magic",
+      intro:"Our children grow, technology moves forward, but the magic of Christmas does not have to disappear. Santa has found a new way to reach children's hearts!",
+      steps:[
+        "Choose one of eight letters from the North Pole, personalise it or write your own special letter.",
+        "Save the Christmas card as a PDF, print it, and leave it beside the presents under the tree on Christmas morning.",
+        "Let your child scan the QR code on the card with their phone and discover a magical letter written just for them."
+      ],
+      free:"Free, with no registration or installation.",
+      start:"Create a Christmas letter",close:"Close welcome",lang:"Language",help:"How does it work?"
+    }
+  };
+  const make=(tag,cls)=>{const e=d.createElement(tag);if(cls)e.className=cls;return e;};
+  const dialog=make("dialog");dialog.id="christmasWelcome";dialog.setAttribute("aria-labelledby","christmasWelcomeHeading");dialog.setAttribute("aria-describedby","christmasWelcomeIntro");dialog.setAttribute("aria-modal","true");
+  const content=make("div","welcome-content");
+  const star=make("div","welcome-stars");star.textContent="✧  ✦  ✧";star.setAttribute("aria-hidden","true");
+  const close=make("button","welcome-close");close.type="button";close.textContent="×";
+  const title=make("h2");title.id="christmasWelcomeHeading";
+  const intro=make("p","welcome-intro");intro.id="christmasWelcomeIntro";
+  const steps=make("ol","welcome-steps"), items=[];
+  for(let i=0;i<3;i++){const li=make("li");steps.append(li);items.push(li);}
+  const free=make("p","welcome-free"),start=make("button","welcome-start");start.type="button";
+  const langs=make("div","welcome-languages");langs.setAttribute("role","group");
+  const buttons={};
+  ["hr","de","en"].forEach(code=>{
+    const button=make("button");button.type="button";button.textContent=code.toUpperCase();
+    button.lang=code;button.setAttribute("aria-label",({hr:"Hrvatski",de:"Deutsch",en:"English"})[code]);
+    button.addEventListener("click",()=>{
+      language.value=code;language.dispatchEvent(new Event("change",{bubbles:true}));update();
+    });
+    buttons[code]=button;langs.append(button);
+  });
+  content.append(close,star,title,intro,steps,free,start,langs);dialog.append(content);d.body.append(dialog);
+  const help=make("button","christmas-welcome-help");
+  help.type="button";help.setAttribute("aria-haspopup","dialog");help.setAttribute("aria-controls",dialog.id);
+  const parentIntro=parent.querySelector(".intro");
+  if(parentIntro)parentIntro.append(help);
+  let reopened=false;
+  function showWelcome(){
+    if(parent.hidden||window.location.hash.startsWith("#letter="))return;
+    dialog.hidden=false;
+    d.body.classList.add("christmas-welcome-open");
+    if(typeof dialog.showModal==="function"){if(!dialog.open)dialog.showModal();}
+    else dialog.setAttribute("open","");
+  }
+  help.addEventListener("click",()=>{reopened=true;update();showWelcome();});
+  const update=()=>{
+    const code=d.documentElement.lang;
+    const s=messages[code]||messages.hr;
+    dialog.lang=messages[code]?code:"hr";
+    title.textContent=s.title;intro.textContent=s.intro;
+    items.forEach((item,i)=>item.textContent=s.steps[i]);
+    free.textContent=s.free;start.textContent=s.start;help.textContent=s.help;close.setAttribute("aria-label",s.close);langs.setAttribute("aria-label",s.lang);
+    Object.keys(buttons).forEach(key=>buttons[key].setAttribute("aria-pressed",String(key===dialog.lang)));
+  };
+  const finish=(event)=>{
+    if(dialog.open&&typeof dialog.close==="function")dialog.close();
+    else dialog.removeAttribute("open");
+    dialog.hidden=true;d.body.classList.remove("christmas-welcome-open");
+    if(!parent.hidden&&!window.location.hash.startsWith("#letter=")){
+      if(reopened)help.focus({preventScroll:true});
+      else if(event?.currentTarget===start) d.querySelector("#childName")?.focus({preventScroll:true});
+      else {const h=parent.querySelector(".intro h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+    }
+  };
+  close.addEventListener("click",finish);start.addEventListener("click",finish);
+  dialog.addEventListener("cancel",e=>{e.preventDefault();finish();});
+  dialog.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){e.preventDefault();finish();}
+  });
+  window.addEventListener("hashchange",()=>{if(window.location.hash.startsWith("#letter=")&&!dialog.hidden)finish();});
+  new MutationObserver(update).observe(d.documentElement,{attributes:true,attributeFilter:["lang"]});
+  update();
+  const style=make("style");
+  style.textContent=`
+    #christmasWelcome {position:fixed;inset:0;margin:auto;width:min(460px,calc(100% - 28px));max-width:100%;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);border:1px solid #dcbf84;border-radius:20px;padding:0;overflow:auto;background:linear-gradient(145deg,#fffdfa,#fff4e4);color:#30463b;box-shadow:0 20px 70px #0008;z-index:100}
+    #christmasWelcome::backdrop {background:rgba(7,22,17,.76);backdrop-filter:blur(4px)}
+    #christmasWelcome .welcome-content {position:relative;padding:24px 24px 20px}
+    #christmasWelcome .welcome-close {position:absolute;right:11px;top:11px;width:34px;height:34px;border-radius:50%;border:1px solid #d7bc91;background:#fff9ed;color:#6b5639;font-size:23px;line-height:1;cursor:pointer}
+    #christmasWelcome .welcome-stars {color:#b88a41;letter-spacing:.28em;text-align:center;font-size:22px;text-shadow:0 0 8px #f1d398}
+    #christmasWelcome h2 {font-family:"Playfair Display",Georgia,serif;text-align:center;font-size:clamp(25px,6vw,32px);line-height:1.15;font-weight:500;letter-spacing:-.02em;color:#30463b;margin:10px 0 12px}
+    #christmasWelcome .welcome-intro {font-size:14px;line-height:1.6;text-align:center;margin:0 0 17px;color:#516258}
+    #christmasWelcome .welcome-steps {margin:0;padding:0;list-style:none;counter-reset:welcome-step;display:grid;gap:12px}
+    #christmasWelcome .welcome-steps li {counter-increment:welcome-step;position:relative;min-height:27px;padding-left:34px;font-size:13px;line-height:1.5;color:#354b40}
+    #christmasWelcome .welcome-steps li::before {content:counter(welcome-step);position:absolute;left:0;top:1px;width:24px;height:24px;display:grid;place-items:center;border:1px solid #d5b883;border-radius:50%;color:#855e28;background:#fffaf0;font:normal 13px/1 Georgia,serif}
+    #christmasWelcome .welcome-free {font-size:11px;color:#796b4e;text-align:center;margin:17px 0 9px}
+    #christmasWelcome .welcome-start {width:100%;min-height:45px;padding:9px 13px;border-radius:7px;border:1px solid #8c4a4b;background:linear-gradient(110deg,#8a3944,#70343e);color:#fff8e9;font-size:14px;font-weight:600;cursor:pointer}
+    #christmasWelcome .welcome-languages {display:flex;justify-content:center;gap:8px;margin-top:12px}
+    #christmasWelcome .welcome-languages button {background:transparent;color:#6b644f;border:1px solid #dec99e;border-radius:5px;font-size:11px;padding:6px 10px;cursor:pointer}
+    #christmasWelcome .welcome-languages button[aria-pressed="true"] {background:#ecd6ab;color:#31463b;font-weight:700}
+    #parentView .christmas-welcome-help {display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(211,183,120,.5);border-radius:100px;padding:8px 14px;margin:12px auto 0;background:rgba(211,183,120,.08);color:#ecd7a5;font-size:12px;font-weight:600;cursor:pointer}
+    #parentView .christmas-welcome-help::before {content:"?";display:grid;place-items:center;width:16px;height:16px;border:1px solid currentColor;border-radius:50%;font-size:11px}
+    #parentView .christmas-welcome-help:hover {background:rgba(211,183,120,.18)}
+    body.christmas-welcome-open {overflow:hidden}
+    @media(max-width:360px){#christmasWelcome .welcome-content{padding:21px 17px 17px}#christmasWelcome h2{font-size:24px}}
+  `;
+  d.head.append(style);
+  showWelcome();
 })();

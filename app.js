@@ -409,6 +409,7 @@ async function createShareUrl(password) {
   const { encoding, bytes } = await encodeLetterPayload(payload);
 
   const url = new URL(window.location.href);
+  url.search = ""; // Keep tracking parameters out of private letter QR codes.
   if (password) {
     requireWebCrypto();
     const salt = window.crypto.getRandomValues(new Uint8Array(16));
@@ -909,3 +910,4 @@ addSnowfall();
 setCopy("hr");
 window.addEventListener("hashchange", handleLocationHashChange);
 loadSharedLetter();
+
