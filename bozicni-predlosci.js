@@ -24,7 +24,7 @@ A sada uživaj u božićnom jutru, darovima i toplini svojega doma. Moji sobovi 
 Sretan Božić!`,
         `Ove godine želim ti reći nešto važno: svaki tvoj trud ima vrijednost. U školi, na treningu, kod kuće ili kada učiš nešto novo, svaki mali korak vodi te prema nečemu velikom.
 
-Znam da nije uvijek jednostavno. Ponekad zadaci izgledaju preteško, ponekad se nešto ne dogodi onako kako želiš. Ali uspjeh nije samo dobra ocjena, pobjeda ili nagrada. Pravi uspjeh je kada pokušaš ponovno, vjeruješ u sebe i ne odustaješ.
+Znam da nije uvijek jednostavno. Ponekad zadaci izgledaju preteški, ponekad se nešto ne dogodi onako kako želiš. Ali uspjeh nije samo dobra ocjena, pobjeda ili nagrada. Pravi uspjeh je kada pokušaš ponovno, vjeruješ u sebe i ne odustaješ.
 
 Sjeti se i svih malih stvari koje činiš za druge: kada nekome pomogneš, podijeliš nešto svoje ili prijatelju pokloniš osmijeh. Upravo takve stvari svijet čine ljepšim.
 
@@ -48,7 +48,7 @@ Vilenjaci su posljednje darove stavili u vreće, sobovi vježbaju polijetanje, a
 
 Dok smo pripremali ovogodišnje putovanje, odlučio sam ti poslati malo posebne božićne čarolije. Nije ona samo u darovima! Prava čarolija skriva se u veselom smijehu, mirisu kolačića, toplim čarapama i trenucima kada se cijela obitelj okupi oko bora.
 
-Nadam se da ćeš ove blagdane puno smijati, igrati se, sanjati i uživati u svim malim čudima. I zapamti, čak i kada se lampice ugase, čarolija može ostati u tvom srcu.
+Nadam se da ćeš se ovih blagdana puno smijati i igrati, sanjati i uživati u svim malim čudima. I zapamti, čak i kada se lampice ugase, čarolija može ostati u tvom srcu.
 
 A sada moram požuriti. Čujem zvončiće, sobovi su već nestrpljivi, a čeka nas još mnogo dječjih osmijeha!
 
@@ -73,7 +73,7 @@ Neka te dobrota prati kamo god kreneš. Čuvaj ljude koje voliš, uživaj u tren
       letters:[
         `Während wir am Nordpol die zauberhafteste Nacht des Jahres vorbereiten, haben mir die Wichtel erzählt, wie viel Neues du in diesem Jahr entdeckt hast und wie sehr du dich bemühst, auch wenn manches nicht gleich gelingt.
 
-Nicht jeder Tag muss perfekt sein. Manchmal machen wir Fehler, ärgern uns oder brauchen mehrere Anläufe. Wichtig ist, dass wir weiter versuchen, uns entschuldigen können und aus unseren Erfahrungen lernen.
+Nicht jeder Tag muss perfekt sein. Manchmal machen wir Fehler, ärgern uns oder brauchen mehrere Anläufe. Wichtig ist, dass wir es weiter versuchen, uns entschuldigen können und aus unseren Erfahrungen lernen.
 
 Die schönsten Geschenke sind nicht immer in buntes Papier eingewickelt. Manchmal sind es eine Umarmung, ein freundliches Wort oder Zeit mit Menschen, die wir lieben. Solche Augenblicke bringen den größten Weihnachtszauber in unser Zuhause.
 
@@ -201,12 +201,12 @@ Nemoj zaboraviti da svaki trening, svaki pokušaj i svaki mali napredak vrijede.
 
 U godini koja dolazi želim ti hrabrosti za nove izazove, strpljenja kada je teško i puno trenutaka u kojima ćeš s ponosom reći: Uspjelo mi je!
 
-Sanjaj velike snove, vjeruj u sebe i ne zaboravi odmoriti se, igrati i smijati.
+Sanjaj velike snove, vjeruj u sebe i ne zaboravi pronaći vrijeme za odmor, igru i smijeh.
 
 Sa Sjevernog pola šaljem ti veliku dozu božićne čarolije!`,
         `Dok danas iz svoje snježne radionice šaljem božićnu poštu, razmišljam o svim malim i velikim promjenama koje jedna godina može donijeti.
 
-Ponekad je pred nama puno lijepih iznenađenja, a ponekad se moramo priviknuti na nešto novo. Nije uvijek lako biti hrabar, i sasvim je u redu ako ti ponekad treba zagrljaj, razgovor ili malo vremena.
+Ponekad je pred nama puno lijepih iznenađenja, a ponekad se moramo priviknuti na nešto novo. Nije uvijek lako pokazati hrabrost i sasvim je u redu ako ti ponekad treba zagrljaj, razgovor ili malo vremena.
 
 Želim da znaš da ne moraš sve učiniti samostalno. Uz tebe su ljudi kojima je stalo do tebe i koji ti mogu pružiti podršku.
 
@@ -214,7 +214,7 @@ Ponos možeš pronaći i u malim stvarima: u pokušaju, u novom prijateljstvu, u
 
 Neka te Božić podsjeti koliko vrijediš i koliko si voljena osoba. Želim ti novu godinu punu radosti, mirnih trenutaka, novih otkrića i toplih uspomena.
 
-Iz dalekog Sjevernog pola šaljem ti jedan veliki, čarobni zagrljaj!`
+S dalekog Sjevernog pola šaljem ti jedan veliki, čarobni zagrljaj!`
       ]
     },
     de: {
@@ -688,3 +688,4 @@ A big, magical hug from the faraway North Pole!`
   d.head.append(style);
   showWelcome();
 })();
+
